@@ -8,7 +8,7 @@
 > **Base repo:** multi-brand commerce + kitchen/delivery · Telegram = richest **adapter** today, not a special domain API  
 > **North star:** White-label Brand + Branch sites + **one application service layer** for web, bots, forms, chatbox
 
-Last board update: **2026-07-17** (CARD-42 Google OAuth credentials runbook · storefront commerce ship · CARD-39 ops wiring · open = CARD-39 live secrets / 33 / 36 / 37)
+Last board update: **2026-12-26** (P0 = single CARD-43 reliability · OAuth CARD-39 set aside)
 
 ---
 
@@ -64,26 +64,34 @@ All of the following live under [`docs/done/`](done/). Do not re-open unless reg
 
 ---
 
-### BACKLOG (Open) — prioritized 2026-07-17
+### BACKLOG (Open) — re-stacked 2026-12-26
 
 > **North star:** White-label Brand + Branch sites + one service layer (web, TG, LINE, IG, forms).  
-> **Spine frozen and archived in `done/`:** CARD-29–32 · 35 · 38 · 40.  
-> **Do not** clone web leads into Telegram · **do not** put ops on IG/LINE.
+> **Spine frozen:** CARD-29–32 · 35 · 38 · 40.  
+> **Do not** clone web leads into Telegram · **do not** put ops on IG/LINE.  
+> **Do not** start CARD-33/37 while CARD-43 is open unless an operator explicitly needs Meta go-live.  
+> **OAuth stays aside** — CARD-39 is operator work, not sequenced with CARD-43.
 
-#### P1 — Product surfaces (code mostly done; ship/polish)
-
-| # | Card | Name | Progress | Effort left | Detail |
-|---|------|------|----------|-------------|--------|
-| 1 | **CARD-39** | Web OAuth + Ticket Portal | **~95%** | **ops only:** paste live Google secrets (follow [CARD-42](done/CARD-42-google-oauth-credentials-runbook.md)) | [later/CARD-39](later/CARD-39-web-oauth-ticket-portal.md) |
-| 2 | **CARD-36** | Web leads + meeting booking | **~90%** | optional CAPTCHA / TG opt-in | [later/CARD-36](later/CARD-36-instagram-web-telegram-funnel.md) |
-
-#### P2 — Messaging channels (production depth)
+#### P0 — Reliability (one card)
 
 | # | Card | Name | Progress | Effort left | Detail |
 |---|------|------|----------|-------------|--------|
-| 3 | **CARD-33** | Instagram Messaging | **~55%** | QR host, slip, Redis, Meta review | [later/CARD-33](later/CARD-33-instagram-messaging-channel.md) · `bot/channels/instagram/` · package [PACKAGE-instagram](Specifications/flows/PACKAGE-instagram.md) |
+| 1 | **CARD-43** | Production reliability (handler tests, notify, inventory races, G7 modifiers + delivery chat) | open | ~1 week | [later/CARD-43](later/CARD-43-reliability.md) |
 
-#### P3 — Parked / demo only
+#### Set aside — OAuth (ops, not this sprint)
+
+| # | Card | Name | Progress | Note | Detail |
+|---|------|------|----------|------|--------|
+| — | **CARD-39** | Web OAuth + Ticket Portal | **~95%** | Paste live Google secrets when you want Funnel login. Do not block CARD-43. | [later/CARD-39](later/CARD-39-web-oauth-ticket-portal.md) · [CARD-42](done/CARD-42-google-oauth-credentials-runbook.md) |
+
+#### P2 — Product polish & channels
+
+| # | Card | Name | Progress | Effort left | Detail |
+|---|------|------|----------|-------------|--------|
+| 2 | **CARD-36** | Web leads + meeting booking | **~90%** | optional CAPTCHA / TG opt-in / Resend | [later/CARD-36](later/CARD-36-instagram-web-telegram-funnel.md) |
+| 3 | **CARD-33** | Instagram Messaging | **~55%** | QR host, slip, Redis, Meta review | [later/CARD-33](later/CARD-33-instagram-messaging-channel.md) |
+
+#### P3 — Parked
 
 | # | Card | Name | Progress | Note | Detail |
 |---|------|------|----------|------|--------|
@@ -94,14 +102,13 @@ All of the following live under [`docs/done/`](done/). Do not re-open unless reg
 ### Next Up (execute)
 
 1. **Spine + LINE code + workflow specs are done** — do not re-open unless regression.  
-2. **Recommended next (pick one):**  
-   - **A — Live Google login:** create OAuth client per [CARD-42](done/CARD-42-google-oauth-credentials-runbook.md) → fill `.env` → restart bot (closes CARD-39 residual)  
-   - **B — Finish Instagram:** CARD-33 QR/slip/Redis/Meta (use [PACKAGE-instagram](Specifications/flows/PACKAGE-instagram.md))  
-   - **C — LINE go-live ops:** credentials + `PUBLIC_MEDIA_BASE_URL` HTTPS (code already in [done/CARD-16](done/CARD-16-line-api-integration.md))  
-3. IG + LINE stay **flag-off** until provider credentials + public HTTPS for media.  
-4. Smoke: `pytest tests/unit/channels/ tests/unit/platform/test_card40ef_nonparity.py -q --no-cov`
+2. **Engineering next: CARD-43 only** (Slice A tests, then Slice B G7).  
+3. CARD-39 OAuth is **set aside** — run [CARD-42](done/CARD-42-google-oauth-credentials-runbook.md) whenever Funnel login is needed.  
+4. CARD-36 / CARD-33 after CARD-43, or when a brand is actually going live on IG.  
+5. IG + LINE stay **flag-off** until provider credentials + public HTTPS for media.  
+6. Smoke: `pytest tests/unit/channels/ tests/unit/platform/test_card40ef_nonparity.py -q --no-cov`
 
-**Reject for “next PR”:** new business logic only in Telegram handlers · “parity” by cloning lead forms into Telegram · IG/LINE ops surfaces · skipping service + capability row for shared features.
+**Reject for “next PR”:** new business logic only in Telegram handlers · “parity” by cloning lead forms into Telegram · IG/LINE ops surfaces · skipping service + capability row for shared features · new vertical marketing sites (CARD-37) before CARD-43 · mixing OAuth env work into CARD-43.
 
 ---
 
@@ -119,13 +126,15 @@ DONE: M0–M2 · spine 29–32/38/40 · CARD-16 LINE code · CARD-34 specs
         ▼
 UNIFIED BACKEND LAW (adapters → services → domain)
         │
-        ├─► CARD-39 live Google OAuth (ops)     ◄── recommended ship path
-        ├─► CARD-36 optional CAPTCHA / opt-in
-        ├─► CARD-33 finish (QR · slip · Redis · Meta)
-        └─► CARD-16 ops: live LINE tokens + public HTTPS QR base
+P0      └─► CARD-43 reliability (tests + G7)   ◄── engineering next
+
+ASIDE        CARD-39 Google OAuth (ops, not sequenced)
+
+P2      ├─► CARD-36 optional CAPTCHA / opt-in / Resend
+        └─► CARD-33 finish (QR · slip · Redis · Meta)
                 │
 P3              ▼
-            CARD-37 vertical demo (optional)
+            CARD-37 vertical demo (parked)
 ```
 
 ---
@@ -144,7 +153,8 @@ P3              ▼
 | [done/CARD-16](done/CARD-16-line-api-integration.md) | LINE adapter |
 | [done/CARD-34](done/CARD-34-conversation-workflow-specifications.md) | Workflow specs |
 | [Specifications/README.md](Specifications/README.md) | Flow catalog index |
-| [later/CARD-39-…](later/CARD-39-web-oauth-ticket-portal.md) | Web ticket portal |
+| [later/CARD-43-…](later/CARD-43-reliability.md) | P0 reliability (tests + G7) |
+| [later/CARD-39-…](later/CARD-39-web-oauth-ticket-portal.md) | OAuth — set aside |
 | [later/CARD-36-…](later/CARD-36-instagram-web-telegram-funnel.md) | Leads/booking funnel |
 | [later/](later/) | Open cards only |
 | [done/](done/) | Completed cards |

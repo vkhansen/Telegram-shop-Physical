@@ -8,7 +8,7 @@
 > - **Card details:** `docs/done/`, `docs/later/`
 > - This plan supersedes the milestone ordering in [`ROADMAP.md`](ROADMAP.md), which is retained for the growth-track narrative. On conflict with older multi-channel notes, **CLEAR-START + FEATURE_CARDS win**.
 
-Last reviewed: 2026-07-17 (M3 spine archived to `done/` — CARD-29–32 · 35 · 38 · 40; open work = 39/36/33/16/34)
+Last reviewed: 2026-12-26 (P0 = CARD-43 only; CARD-39 OAuth set aside)
 
 ---
 
@@ -98,12 +98,13 @@ The differentiator that turns a kitchen-notification tool into a delivery platfo
 
 **Spine exit criteria met:** service entrypoints for customer commerce; TG payments/cart/tickets call services; capability masks + parity scorecard; web adapter shipped.
 
-#### M3 open — channels & product polish
+#### M3 open — reliability first, then ops, then channels
 
 | Priority | Card | What | Effort left |
 |----------|------|------|-------------|
-| **P1** | [CARD-39](later/CARD-39-web-oauth-ticket-portal.md) | Live Google OAuth env (portal code ~90%) | ops |
-| P1 | [CARD-36](later/CARD-36-instagram-web-telegram-funnel.md) | CAPTCHA / signed TG opt-in (optional) | polish |
+| **P0** | [CARD-43](later/CARD-43-reliability.md) | Handler tests, notify, inventory races, G7 leftovers | ~1 week |
+| aside | [CARD-39](later/CARD-39-web-oauth-ticket-portal.md) | Live Google OAuth env | ops — not sequenced with 43 |
+| P2 | [CARD-36](later/CARD-36-instagram-web-telegram-funnel.md) | CAPTCHA / signed TG opt-in (optional) | polish |
 | P2 | [CARD-33](later/CARD-33-instagram-messaging-channel.md) | IG depth (QR/slip/Redis/Meta) | ~45% left |
 | ops | [CARD-16](done/CARD-16-line-api-integration.md) | LINE go-live (tokens + HTTPS media) | ops only — code done |
 | — | [CARD-34](done/CARD-34-conversation-workflow-specifications.md) | Flow specs | done |
@@ -119,9 +120,10 @@ The differentiator that turns a kitchen-notification tool into a delivery platfo
 M0 done · M1 done · M2 done · M3 spine done (29–32 · 35 · 38 · 40)
         |
         v
-M3 open  product + channels
-        |- P1  CARD-39 OAuth ops · CARD-36 optional polish
-        |- P2  CARD-33 · 16 · 34  (adapters only on services)
+M3 open  reliability + ops + channels
+        |- P0  CARD-43 reliability (tests + G7)
+        |- aside  CARD-39 OAuth ops (not sequenced)
+        |- P2  CARD-36 polish · CARD-33 IG depth
         +- P3  CARD-37 demo (parked)
 ```
 

@@ -29,7 +29,7 @@
 | **CARD-16 LINE** | **✅ code done** — Flex/QR host/Redis/multi-OA; **ops:** live tokens + HTTPS media base · [done/CARD-16](done/CARD-16-line-api-integration.md) |
 | **CARD-34 specs** | **✅ done** — flows C-01–C-24 + cross-cutting + IG/LINE packages · [done/CARD-34](done/CARD-34-conversation-workflow-specifications.md) |
 | **Platform abstraction** | Gap analysis + location/delivery profile enforcement — [PLATFORM-ABSTRACTION-GAP-ANALYSIS.md](Specifications/PLATFORM-ABSTRACTION-GAP-ANALYSIS.md) · `bot/utils/location.py` |
-| **Next slice** | Meta IG go-live tokens · remaining G7 TG handler→service migration · or Google OAuth paste |
+| **Next slice** | **CARD-43** production reliability (tests then G7). **CARD-39 OAuth is set aside.** IG Meta (CARD-33) after 43 unless a brand is going live. |
 | **Git** | `master` @ `8b110dc` pushed to `origin` |
 | **Runtime** | **Docker + Tailscale Funnel only** — not local :9090/:4321 |
 | **Funnel URL** | https://telegram-shop-1.tail31319c.ts.net/ · demos `/snus-demo` `/coffee-demo` `/food-demo` `/herb-demo` `/bakery-demo` `/grocery-demo` |
